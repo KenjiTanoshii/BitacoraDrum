@@ -159,10 +159,11 @@
     .decorative-ring { fill: none; stroke: rgba(185,154,88,.12); stroke-width: 1; }
     .fine-star { fill: #d7c58e; opacity: .38; }
 
-    .ophiuchus-line { fill: none; stroke: rgba(228,200,129,.82); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ophiuchus-line { fill: none; stroke: rgba(228,200,129,.82); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
     .ophiuchus-star { fill: #f0d384; filter: drop-shadow(0 0 7px rgba(240,211,132,.9)); }
     .ophiuchus-fine-star { fill: #d7c58e; opacity: .5; }
-    .vittoria-label { fill: #f1e6c9; font: 8px var(--serif); letter-spacing: .08em; }
+    .ophiuchus-star.vittoria { fill: #fff4c7; filter: drop-shadow(0 0 10px rgba(255,244,199,.95)); }
+    .vittoria-label { fill: #f1e6c9; font: 10px var(--serif); letter-spacing: .08em; }
 
     .corner-compass { position: absolute; z-index: 4; right: 36px; bottom: 28px; width: 82px; height: 82px; opacity: .64; }
     .compass-svg circle, .compass-svg path { fill: none; stroke: var(--gold); stroke-width: 1; }
@@ -250,33 +251,56 @@
         <circle class="decorative-star" cx="246" cy="220" r="3"/>
       </svg>
 
-      <!-- Ofiuco: figura estilizada del portador de la serpiente. -->
-      <svg class="constellation-svg ophiuchus-main" viewBox="0 0 400 400" role="img" aria-label="Constelación Ofiuco; la estrella de la punta lleva el nombre Vittoria">
+      <!-- Patrón astronómico de Ofiuco, inspirado en su forma real. -->
+      <svg class="constellation-svg ophiuchus-main" viewBox="0 0 400 400" role="img" aria-label="Constelación Ofiuco; la estrella Vittoria está señalada en una de sus puntas">
         <circle class="decorative-ring" cx="200" cy="200" r="168"/>
-        <circle class="ophiuchus-fine-star" cx="58" cy="82" r="2"/><circle class="ophiuchus-fine-star" cx="328" cy="70" r="2"/>
-        <circle class="ophiuchus-fine-star" cx="348" cy="280" r="2"/><circle class="ophiuchus-fine-star" cx="72" cy="322" r="2"/>
-        <circle class="ophiuchus-fine-star" cx="280" cy="352" r="2"/>
 
-        <!-- Cuerpo del portador. -->
-        <path class="ophiuchus-line" d="M200 82L185 118L205 155L178 192L196 238L168 298L202 346"/>
-        <path class="ophiuchus-line" d="M205 155L245 130L278 158L266 198L228 220L196 238"/>
-        <path class="ophiuchus-line" d="M185 118L145 145L118 178L132 218L178 192"/>
+        <circle class="ophiuchus-fine-star" cx="35" cy="78" r="1.8"/><circle class="ophiuchus-fine-star" cx="58" cy="315" r="1.8"/>
+        <circle class="ophiuchus-fine-star" cx="105" cy="58" r="1.8"/><circle class="ophiuchus-fine-star" cx="302" cy="47" r="1.8"/>
+        <circle class="ophiuchus-fine-star" cx="355" cy="118" r="1.8"/><circle class="ophiuchus-fine-star" cx="348" cy="318" r="1.8"/>
 
-        <!-- La serpiente que Ofiuco sostiene. -->
-        <path class="ophiuchus-line" d="M132 218C88 252 112 300 158 292C210 283 242 240 222 207C204 178 236 154 278 158"/>
-        <path class="ophiuchus-line" d="M278 158C316 150 332 180 308 204C286 225 300 254 332 264"/>
+        <!-- Brazo izquierdo y hombro superior. -->
+        <path class="ophiuchus-line" d="M150 110L110 90L78 124L72 158L53 190"/>
+        <!-- Brazo derecho y hombro superior. -->
+        <path class="ophiuchus-line" d="M150 110L202 118L249 91L278 62"/>
 
-        <circle class="ophiuchus-star" cx="200" cy="82" r="6"/>
-        <circle class="ophiuchus-star" cx="185" cy="118" r="4"/><circle class="ophiuchus-star" cx="205" cy="155" r="5"/>
-        <circle class="ophiuchus-star" cx="178" cy="192" r="5"/><circle class="ophiuchus-star" cx="196" cy="238" r="5"/>
-        <circle class="ophiuchus-star" cx="168" cy="298" r="4"/><circle class="ophiuchus-star" cx="202" cy="346" r="6"/>
-        <circle class="ophiuchus-star" cx="245" cy="130" r="4"/><circle class="ophiuchus-star" cx="278" cy="158" r="5"/>
-        <circle class="ophiuchus-star" cx="266" cy="198" r="4"/><circle class="ophiuchus-star" cx="228" cy="220" r="4"/>
-        <circle class="ophiuchus-star" cx="145" cy="145" r="4"/><circle class="ophiuchus-star" cx="118" cy="178" r="5"/>
-        <circle class="ophiuchus-star" cx="132" cy="218" r="4"/><circle class="ophiuchus-star" cx="158" cy="292" r="4"/>
-        <circle class="ophiuchus-star" cx="222" cy="207" r="4"/><circle class="ophiuchus-star" cx="308" cy="204" r="4"/>
-        <circle class="ophiuchus-star" cx="332" cy="264" r="5"/>
-        <text class="vittoria-label" x="211" y="78">Vittoria</text>
+        <!-- Tronco, cintura y pierna izquierda. -->
+        <path class="ophiuchus-line" d="M150 110L166 155L154 206L133 248L118 292L120 326"/>
+        <!-- Pierna derecha. -->
+        <path class="ophiuchus-line" d="M154 206L192 235L220 270L210 315L198 350"/>
+
+        <!-- Cabeza y contorno superior a la derecha. -->
+        <path class="ophiuchus-line" d="M202 118L228 137L260 132L285 168"/>
+
+        <!-- Cadena central que caracteriza el contorno de Ofiuco. -->
+        <path class="ophiuchus-line" d="M72 158L103 188L133 248L192 235"/>
+
+        <!-- Estrellas principales, siguiendo la distribución de la imagen de referencia. -->
+        <circle class="ophiuchus-star vittoria" cx="278" cy="62" r="6"/>
+        <text class="vittoria-label" x="288" y="58">Vittoria</text>
+
+        <circle class="ophiuchus-star" cx="150" cy="110" r="5"/>
+        <circle class="ophiuchus-star" cx="110" cy="90" r="4"/>
+        <circle class="ophiuchus-star" cx="78" cy="124" r="4"/>
+        <circle class="ophiuchus-star" cx="72" cy="158" r="4"/>
+        <circle class="ophiuchus-star" cx="53" cy="190" r="5"/>
+
+        <circle class="ophiuchus-star" cx="202" cy="118" r="5"/>
+        <circle class="ophiuchus-star" cx="249" cy="91" r="4"/>
+        <circle class="ophiuchus-star" cx="228" cy="137" r="4"/>
+        <circle class="ophiuchus-star" cx="260" cy="132" r="4"/>
+        <circle class="ophiuchus-star" cx="285" cy="168" r="5"/>
+
+        <circle class="ophiuchus-star" cx="166" cy="155" r="4"/>
+        <circle class="ophiuchus-star" cx="154" cy="206" r="5"/>
+        <circle class="ophiuchus-star" cx="103" cy="188" r="4"/>
+        <circle class="ophiuchus-star" cx="133" cy="248" r="5"/>
+        <circle class="ophiuchus-star" cx="192" cy="235" r="5"/>
+        <circle class="ophiuchus-star" cx="220" cy="270" r="5"/>
+        <circle class="ophiuchus-star" cx="118" cy="292" r="4"/>
+        <circle class="ophiuchus-star" cx="120" cy="326" r="5"/>
+        <circle class="ophiuchus-star" cx="210" cy="315" r="4"/>
+        <circle class="ophiuchus-star" cx="198" cy="350" r="5"/>
       </svg>
 
       <svg class="constellation-svg bottom-right" viewBox="0 0 300 300" aria-hidden="true">
