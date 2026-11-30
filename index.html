@@ -20,9 +20,7 @@
       --sans: "Trebuchet MS", Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -127,10 +125,7 @@
       opacity: .38;
     }
 
-    .sheet-inner {
-      position: relative;
-      z-index: 2;
-    }
+    .sheet-inner { position: relative; z-index: 2; }
 
     .entry-kicker {
       color: #907541;
@@ -205,6 +200,29 @@
       letter-spacing: .8em;
     }
 
+    .constellation-button {
+      display: block;
+      margin: 24px auto 0;
+      padding: 12px 20px;
+      border: 1px solid #927740;
+      background: rgba(73,53,41,.06);
+      color: #604a2d;
+      font: 15px var(--serif);
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .constellation-button:hover,
+    .constellation-button:focus-visible {
+      background: #745a35;
+      color: var(--parchment);
+    }
+
+    .constellation-button:focus-visible {
+      outline: 2px solid #927740;
+      outline-offset: 3px;
+    }
+
     .constellation-wrap {
       position: absolute;
       z-index: 1;
@@ -220,28 +238,10 @@
       overflow: visible;
     }
 
-    .constellation-svg.top-left {
-      top: 8%;
-      left: 2%;
-    }
-
-    .constellation-svg.top-right {
-      top: 4%;
-      right: 2%;
-      transform: rotate(12deg);
-    }
-
-    .constellation-svg.bottom-left {
-      bottom: 2%;
-      left: 1%;
-      transform: rotate(-8deg);
-    }
-
-    .constellation-svg.bottom-right {
-      right: 1%;
-      bottom: 2%;
-      transform: rotate(7deg);
-    }
+    .constellation-svg.top-left { top: 8%; left: 2%; }
+    .constellation-svg.top-right { top: 4%; right: 2%; transform: rotate(12deg); }
+    .constellation-svg.bottom-left { bottom: 2%; left: 1%; transform: rotate(-8deg); }
+    .constellation-svg.bottom-right { right: 1%; bottom: 2%; transform: rotate(7deg); }
 
     .decorative-line {
       fill: none;
@@ -261,10 +261,7 @@
       stroke-width: 1;
     }
 
-    .fine-star {
-      fill: #d7c58e;
-      opacity: .38;
-    }
+    .fine-star { fill: #d7c58e; opacity: .38; }
 
     .corner-compass {
       position: absolute;
@@ -283,116 +280,91 @@
       stroke-width: 1;
     }
 
-    .compass-svg text {
-      fill: var(--gold);
-      font: 10px Georgia, serif;
+    .compass-svg text { fill: var(--gold); font: 10px Georgia, serif; }
+
+    /* Vista inmersiva de la constelación Cervus. */
+    .page.constellation-mode {
+      position: fixed;
+      inset: 0;
+      min-height: 100vh;
+      padding: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(53,73,128,.58), transparent 55%),
+        var(--night);
+    }
+
+    .constellation-mode .masthead,
+    .constellation-mode .sheet,
+    .constellation-mode .corner-compass { display: none; }
+
+    .constellation-mode .constellation-wrap {
+      position: fixed;
+      z-index: 10;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .constellation-mode .constellation-svg { display: none; }
+
+    .constellation-mode .constellation-svg.bottom-left {
+      display: block;
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: min(82vmin, 700px);
+      height: min(82vmin, 700px);
+      opacity: 1;
+      transform: translate(-50%, -50%);
     }
 
     @media (max-width: 980px) {
-      .constellation-svg {
-        width: 340px;
-        height: 340px;
-        opacity: .55;
-      }
-
-      .sheet {
-        width: min(720px, calc(100vw - 54px));
-      }
+      .constellation-svg { width: 340px; height: 340px; opacity: .55; }
+      .sheet { width: min(720px, calc(100vw - 54px)); }
     }
 
     @media (max-width: 700px) {
-      .page {
-        padding: 86px 14px 34px;
-      }
-
-      .masthead {
-        top: 17px;
-        left: 18px;
-      }
-
-      .masthead h1 {
-        font-size: 18px;
-      }
-
-      .masthead p {
-        font-size: 11px;
-      }
-
+      .page { padding: 86px 14px 34px; }
+      .masthead { top: 17px; left: 18px; }
+      .masthead h1 { font-size: 18px; }
+      .masthead p { font-size: 11px; }
       .sheet {
         width: calc(100vw - 28px);
         min-height: calc(100vh - 120px);
         padding: 38px 30px 36px;
       }
-
-      .sheet::after {
-        display: none;
-      }
-
-      .entry-title {
-        font-size: 29px;
-      }
-
-      .entry-section p {
-        font-size: 14px;
-      }
-
-      .constellation-svg {
-        width: 230px;
-        height: 230px;
-        opacity: .28;
-      }
-
-      .constellation-svg.top-left {
-        top: 8%;
-        left: -16%;
-      }
-
-      .constellation-svg.top-right {
-        top: 5%;
-        right: -16%;
-      }
-
-      .constellation-svg.bottom-left {
-        bottom: 1%;
-        left: -17%;
-      }
-
-      .constellation-svg.bottom-right {
-        bottom: 0;
-        right: -17%;
-      }
-
-      .corner-compass {
-        display: none;
-      }
+      .sheet::after { display: none; }
+      .entry-title { font-size: 29px; }
+      .entry-section p { font-size: 14px; }
+      .constellation-svg { width: 230px; height: 230px; opacity: .28; }
+      .constellation-svg.top-left { top: 8%; left: -16%; }
+      .constellation-svg.top-right { top: 5%; right: -16%; }
+      .constellation-svg.bottom-left { bottom: 1%; left: -17%; }
+      .constellation-svg.bottom-right { bottom: 0; right: -17%; }
+      .corner-compass { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
+      * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
+  <main class="page" id="page">
     <header class="masthead">
       <h1>ATLAS DE RIGEL</h1>
       <p>Diario de campo · Registro de civilizaciones</p>
     </header>
 
     <!-- Constelaciones decorativas alrededor de la hoja -->
-    <div class="constellation-wrap" aria-hidden="true">
+    <div class="constellation-wrap" id="constellationView" aria-hidden="true">
       <svg class="constellation-svg top-left" viewBox="0 0 300 300">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
         <circle class="fine-star" cx="70" cy="62" r="2"/>
         <circle class="fine-star" cx="220" cy="72" r="2"/>
         <circle class="fine-star" cx="240" cy="210" r="2"/>
         <circle class="fine-star" cx="72" cy="235" r="2"/>
-        <path class="decorative-line"
-          d="M55 155L92 118L128 138L166 98L210 125L235 170L195 205"/>
+        <path class="decorative-line" d="M55 155L92 118L128 138L166 98L210 125L235 170L195 205"/>
         <circle class="decorative-star" cx="55" cy="155" r="4"/>
         <circle class="decorative-star" cx="92" cy="118" r="3"/>
         <circle class="decorative-star" cx="128" cy="138" r="5"/>
@@ -404,8 +376,7 @@
 
       <svg class="constellation-svg top-right" viewBox="0 0 300 300">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
-        <path class="decorative-line"
-          d="M78 215L118 180L112 125L168 92L215 128L205 188L246 220"/>
+        <path class="decorative-line" d="M78 215L118 180L112 125L168 92L215 128L205 188L246 220"/>
         <circle class="fine-star" cx="55" cy="80" r="2"/>
         <circle class="fine-star" cx="252" cy="92" r="2"/>
         <circle class="fine-star" cx="74" cy="250" r="2"/>
@@ -418,10 +389,10 @@
         <circle class="decorative-star" cx="246" cy="220" r="3"/>
       </svg>
 
-      <svg class="constellation-svg bottom-left" viewBox="0 0 300 300">
+      <!-- Figura principal que se muestra en la vista inmersiva: Cervus. -->
+      <svg class="constellation-svg bottom-left" viewBox="0 0 300 300" role="img" aria-label="Constelación Cervus">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
-        <path class="decorative-line"
-          d="M64 148L105 82L150 112L198 75L235 130L210 200L148 228L92 198Z"/>
+        <path class="decorative-line" d="M64 148L105 82L150 112L198 75L235 130L210 200L148 228L92 198Z"/>
         <circle class="fine-star" cx="82" cy="245" r="2"/>
         <circle class="fine-star" cx="238" cy="58" r="2"/>
         <circle class="decorative-star" cx="64" cy="148" r="4"/>
@@ -436,8 +407,7 @@
 
       <svg class="constellation-svg bottom-right" viewBox="0 0 300 300">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
-        <path class="decorative-line"
-          d="M53 180L95 145L145 160L182 112L232 138L248 196L203 230"/>
+        <path class="decorative-line" d="M53 180L95 145L145 160L182 112L232 138L248 196L203 230"/>
         <circle class="fine-star" cx="70" cy="72" r="2"/>
         <circle class="fine-star" cx="225" cy="78" r="2"/>
         <circle class="fine-star" cx="250" cy="248" r="2"/>
@@ -457,45 +427,39 @@
         <div class="entry-kicker" id="entryKicker"></div>
         <h1 class="entry-title" id="entryTitle"></h1>
         <p class="entry-subtitle" id="entrySubtitle"></p>
-
         <div class="entry-meta" id="entryMeta"></div>
 
         <section class="entry-section">
           <h2>Introducción</h2>
           <p id="entryIntroduction"></p>
         </section>
-
         <section class="entry-section">
           <h2>Mitología y simbolismo</h2>
           <p id="entrySymbolism"></p>
         </section>
-
         <section class="entry-section">
           <h2>Relación con la naturaleza</h2>
           <p id="entryNature"></p>
         </section>
-
         <section class="entry-section">
           <h2>Investigación cultural</h2>
           <p id="entryCulture"></p>
         </section>
-
         <section class="entry-section">
           <h2>Paralelismos</h2>
           <p id="entryParallels"></p>
         </section>
-
         <section class="entry-section">
           <h2>Observaciones personales</h2>
           <p id="entryObservations"></p>
         </section>
-
         <section class="entry-section">
           <h2>Conclusión</h2>
           <p id="entryConclusion"></p>
         </section>
 
         <div class="ornament" aria-hidden="true">✦</div>
+        <button class="constellation-button" id="showConstellation" type="button">Ver la constelación</button>
       </div>
     </article>
 
@@ -563,9 +527,7 @@
     const metaContainer = document.getElementById("entryMeta");
 
     metaContainer.innerHTML = (POST_NOTES.meta || [])
-      .map(value =>
-        `<span class="meta-tag">${value}</span>`
-      )
+      .map(value => `<span class="meta-tag">${value}</span>`)
       .join("");
 
     fillText("entryIntroduction", POST_NOTES.introduction);
@@ -575,6 +537,29 @@
     fillText("entryParallels", POST_NOTES.parallels);
     fillText("entryObservations", POST_NOTES.observations);
     fillText("entryConclusion", POST_NOTES.conclusion);
+
+    const page = document.getElementById("page");
+    const showConstellationButton = document.getElementById("showConstellation");
+    const constellationView = document.getElementById("constellationView");
+
+    function closeConstellation() {
+      page.classList.remove("constellation-mode");
+      constellationView.setAttribute("aria-hidden", "true");
+      showConstellationButton.focus();
+    }
+
+    showConstellationButton.addEventListener("click", () => {
+      page.classList.add("constellation-mode");
+      constellationView.setAttribute("aria-hidden", "false");
+    });
+
+    constellationView.addEventListener("click", closeConstellation);
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && page.classList.contains("constellation-mode")) {
+        closeConstellation();
+      }
+    });
   </script>
 </body>
 </html>
