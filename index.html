@@ -282,7 +282,7 @@
 
     .compass-svg text { fill: var(--gold); font: 10px Georgia, serif; }
 
-    /* Vista inmersiva de Ofiuco. */
+    /* Vista inmersiva de la constelación Cervus. */
     .page.constellation-mode {
       position: fixed;
       inset: 0;
@@ -307,7 +307,7 @@
 
     .constellation-mode .constellation-svg { display: none; }
 
-    .constellation-mode .constellation-svg.ophiuchus-main {
+    .constellation-mode .constellation-svg.bottom-left {
       display: block;
       position: absolute;
       inset: 50% auto auto 50%;
@@ -315,24 +315,6 @@
       height: min(82vmin, 700px);
       opacity: 1;
       transform: translate(-50%, -50%);
-    }
-
-    .ophiuchus-line {
-      fill: none;
-      stroke: rgba(228,200,129,.82);
-      stroke-width: 1.4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .ophiuchus-star {
-      fill: #f0d384;
-      filter: drop-shadow(0 0 7px rgba(240,211,132,.9));
-    }
-
-    .ophiuchus-fine-star {
-      fill: #d7c58e;
-      opacity: .5;
     }
 
     @media (max-width: 980px) {
@@ -407,43 +389,20 @@
         <circle class="decorative-star" cx="246" cy="220" r="3"/>
       </svg>
 
-      <!-- Representación estilizada de Ofiuco, el serpentario. -->
-      <svg class="constellation-svg ophiuchus-main" viewBox="0 0 400 400" role="img" aria-label="Constelación Ofiuco">
-        <circle class="decorative-ring" cx="200" cy="200" r="168"/>
-
-        <circle class="ophiuchus-fine-star" cx="58" cy="82" r="2"/>
-        <circle class="ophiuchus-fine-star" cx="328" cy="70" r="2"/>
-        <circle class="ophiuchus-fine-star" cx="348" cy="280" r="2"/>
-        <circle class="ophiuchus-fine-star" cx="72" cy="322" r="2"/>
-        <circle class="ophiuchus-fine-star" cx="280" cy="352" r="2"/>
-
-        <!-- Forma del hombre -->
-        <path class="ophiuchus-line" d="M200 82L185 118L205 155L178 192L196 238L168 298L202 346"/>
-        <path class="ophiuchus-line" d="M205 155L245 130L278 158L266 198L228 220L196 238"/>
-        <path class="ophiuchus-line" d="M185 118L145 145L118 178L132 218L178 192"/>
-
-        <!-- Serpiente que sostiene -->
-        <path class="ophiuchus-line" d="M132 218C88 252 112 300 158 292C210 283 242 240 222 207C204 178 236 154 278 158"/>
-        <path class="ophiuchus-line" d="M278 158C316 150 332 180 308 204C286 225 300 254 332 264"/>
-
-        <circle class="ophiuchus-star" cx="200" cy="82" r="6"/>
-        <circle class="ophiuchus-star" cx="185" cy="118" r="4"/>
-        <circle class="ophiuchus-star" cx="205" cy="155" r="5"/>
-        <circle class="ophiuchus-star" cx="178" cy="192" r="5"/>
-        <circle class="ophiuchus-star" cx="196" cy="238" r="5"/>
-        <circle class="ophiuchus-star" cx="168" cy="298" r="4"/>
-        <circle class="ophiuchus-star" cx="202" cy="346" r="6"/>
-        <circle class="ophiuchus-star" cx="245" cy="130" r="4"/>
-        <circle class="ophiuchus-star" cx="278" cy="158" r="5"/>
-        <circle class="ophiuchus-star" cx="266" cy="198" r="4"/>
-        <circle class="ophiuchus-star" cx="228" cy="220" r="4"/>
-        <circle class="ophiuchus-star" cx="145" cy="145" r="4"/>
-        <circle class="ophiuchus-star" cx="118" cy="178" r="5"/>
-        <circle class="ophiuchus-star" cx="132" cy="218" r="4"/>
-        <circle class="ophiuchus-star" cx="158" cy="292" r="4"/>
-        <circle class="ophiuchus-star" cx="222" cy="207" r="4"/>
-        <circle class="ophiuchus-star" cx="308" cy="204" r="4"/>
-        <circle class="ophiuchus-star" cx="332" cy="264" r="5"/>
+      <!-- Figura principal que se muestra en la vista inmersiva: Cervus. -->
+      <svg class="constellation-svg bottom-left" viewBox="0 0 300 300" role="img" aria-label="Constelación Cervus">
+        <circle class="decorative-ring" cx="150" cy="150" r="120"/>
+        <path class="decorative-line" d="M64 148L105 82L150 112L198 75L235 130L210 200L148 228L92 198Z"/>
+        <circle class="fine-star" cx="82" cy="245" r="2"/>
+        <circle class="fine-star" cx="238" cy="58" r="2"/>
+        <circle class="decorative-star" cx="64" cy="148" r="4"/>
+        <circle class="decorative-star" cx="105" cy="82" r="5"/>
+        <circle class="decorative-star" cx="150" cy="112" r="3"/>
+        <circle class="decorative-star" cx="198" cy="75" r="4"/>
+        <circle class="decorative-star" cx="235" cy="130" r="3"/>
+        <circle class="decorative-star" cx="210" cy="200" r="5"/>
+        <circle class="decorative-star" cx="148" cy="228" r="3"/>
+        <circle class="decorative-star" cx="92" cy="198" r="4"/>
       </svg>
 
       <svg class="constellation-svg bottom-right" viewBox="0 0 300 300">
@@ -472,31 +431,45 @@
 
         <section class="entry-section">
           <h2>Introducción</h2>
-          <p id="entryIntroduction"></p>
+          <p id="entryIntroduction">¿Alguna vez te has preguntado la historia que tienen que contarnos las estrellas? Es verdad, posiblemente la mayoría de las que vemos en nuestro precioso cielo ya esten muertas,
+          y aún así, nosotros nos encargamos de darle su propio simbolismo. Realmente siempre me he preguntado por que hay tantas estrellas que me recuerdan a animales, y me hubiese gustado comparar esta isla nevada
+          con alguna constelación de ciervo, pero no he avistado ninguna en el cielo. Pero sí que he visto una constelación que encaja en Drum, a la cual llamo Ofiuco, tiene la estrella Vittoria en su punta.</p>
         </section>
         <section class="entry-section">
           <h2>Mitología y simbolismo</h2>
-          <p id="entrySymbolism"></p>
+          <p id="entrySymbolism">La leyenda habla sobre Asclepio, un joven que aprendió el arte de la medicina con el fin de sanar a su mejor amigo, el cual padecia una enfermedad degenerativa incurable.
+          Asclepio, el cual era reacio a salvar a su amigo, se adentró en el bosque de Drum, guiado por una leyenda que hablaba sobre una medicina capaz de tratar cualquier enfermedad. 
+          Y así fue, Asclepio salvó a su amigo al encontrar esa extraña planta, sin embargo, este acto enfadó al Dios del Bosque y le mandó una serpiente para que acabara con su vida, a fin de cuentas
+          una vida debe ser pagada con otra. Cuando Asclepio falleció a manos de la serpiente, el Dios del cielo, conmovido por los actos de Asclepio, lo mandó al cielo, inmortalizando su ser en forma de
+          constelacion, aunque en consecuencia, terminó inmortalizando también a la serpiente, la cual aún en el cielo, sigue buscando a Asclepio, aunque este ahora recibe el nombre de "Ofiuco".</p>
         </section>
         <section class="entry-section">
           <h2>Relación con la naturaleza</h2>
-          <p id="entryNature"></p>
+          <p id="entryNature">El significado que he decidido darle a esta constelación no es algo inventado, existe la leyenda de que en Drum se puede obtener una medicina la cual es capaz de sanar
+          cualquier enfermedad, aunque solo sea un mito. Asclepio estoy seguro de que existió, quizás no con ese nombre, pero se de corazón que alguien amó tanto a otra persona como para buscar
+          esa leyenda como si fuese lo último que hiciese en su vida. También, el simbolismo de la serpiente hace referencia a Ofiuco, que es el máximo simbolismo de la medicina moderna. Una serpiente rodeando a 
+          un bastón, el renacimiento y la curación.</p>
         </section>
         <section class="entry-section">
           <h2>Investigación cultural</h2>
-          <p id="entryCulture"></p>
+          <p id="entryCulture">Esta constelación ahora mismo no brilla con la misma fuerza, si de algo me he dado cuenta es que Drum ha perdido los médicos que tanto le caracterizaban. Actualmente los civiles
+          sufren de una salud pauperrima, y es extraño, porque si algo se es que esta isla antaño era el máximo exponente de la medicina. Quizás su nuevo rey haya tenido algo que ver, el anterior también
+          esta enfermo y algo no me cuadra... Esta investigación merece una segunda revisión.</p>
         </section>
         <section class="entry-section">
-          <h2>Paralelismos</h2>
-          <p id="entryParallels"></p>
+          <h2>Fauna y aprendizaje animal</h2>
+          <p id="entryParallels">¿Alguna vez he dicho que me encantan los animales? He visto Lapahns, osos que hacen senderismo, pero la zona más peligrosa esta infestada de ciervos de gran tamaño, lo cual me recuerda
+          a otro mito sobre un ciervo y salta por el cielo, pero eso será otro día. Gracias a Altair he podido conocer lo que son los Minks y un poco de su cultura, aunque el es una liebre no puedo evitar imaginarme
+          como sería un mink ciervo, ¿peleará dando cabezazos como los animales salvajes? En época de apareamiento los ciervos se pelean a muerte por ver quien tiene las astas más fuertes, no es raro ver a un ciervo
+          con la cabeza de otro entre sus cuernos. Aterrador... ¿pero que clase de arqueólogo sería si no experimentase estas cuestiones en mi propia carne? Decidí medirme con estos animales, casi sin ropa, 
+          enfrentando mis para nada despreciables cabezazos con los suyos. Creo que me enfrenté al alfa, y no tengo los recuerdos claros con lo que pasó aquel día, pero digamos que gané... O al menos eso le dije
+          a Vittoria cuando me recogió de esa aventura. Si me vuelven a preguntar diré que fueron 5 ciervos gigantes.</p>
         </section>
         <section class="entry-section">
           <h2>Observaciones personales</h2>
-          <p id="entryObservations"></p>
-        </section>
-        <section class="entry-section">
-          <h2>Conclusión</h2>
-          <p id="entryConclusion"></p>
+          <p id="entryObservations">Siento que el reino de Drum esta peligrando, no es normal que el pueblo llano haya caido tanto, actualmente hay personas muriendo a diario por enfermedad, pero no tenemos aún
+          forma de demostrarlo. Cuando volvamos tenemos que llegar al focos del problema, y descubrir por que el anterior rey también se encuentra enfermo, teniendo en cuenta los grandes avances médicos que
+          tienen en esta isla. ¿Quizás el actual rey tenga algo que ver?</p>
         </section>
 
         <div class="ornament" aria-hidden="true">✦</div>
@@ -527,13 +500,13 @@
       Si quieres crear otra entrada, duplica este archivo y cambia sus datos.
     */
     const POST_NOTES = {
-      kicker: "Entrada de campo · Constelación Ofiuco",
-      title: "Ofiuco",
-      subtitle: "Notas sobre el sanador, la serpiente y Drum",
+      kicker: "Entrada de campo · Constelación Cervus",
+      title: "Cervus",
+      subtitle: "Notas sobre el ciervo, la observación y Drum",
 
       meta: [
         "Capítulo I",
-        "Constelación del serpentario",
+        "Constelación del ciervo",
         "Entrada pendiente"
       ],
 
