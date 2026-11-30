@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10182d">
   <title>Atlas de Rigel · Entrada de campo</title>
-
   <style>
     :root {
       --night: #10182d;
@@ -54,10 +53,7 @@
       border-radius: 50%;
     }
 
-    .page::after {
-      width: min(58vw, 760px);
-      height: min(58vw, 760px);
-    }
+    .page::after { width: min(58vw, 760px); height: min(58vw, 760px); }
 
     .masthead {
       position: absolute;
@@ -89,16 +85,9 @@
       color: var(--brown);
       background:
         radial-gradient(ellipse at 4% 5%, rgba(255,255,255,.38), transparent 46%),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 31px,
-          rgba(73,53,41,.035) 32px
-        ),
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(73,53,41,.035) 32px),
         var(--parchment);
-      box-shadow:
-        0 26px 80px rgba(0,0,0,.38),
-        inset 0 0 80px rgba(113,82,43,.08);
+      box-shadow: 0 26px 80px rgba(0,0,0,.38), inset 0 0 80px rgba(113,82,43,.08);
     }
 
     .sheet::before {
@@ -116,76 +105,19 @@
       bottom: 7%;
       left: 50%;
       width: 1px;
-      background: linear-gradient(
-        transparent,
-        rgba(73,53,41,.10) 12%,
-        rgba(73,53,41,.10) 88%,
-        transparent
-      );
+      background: linear-gradient(transparent, rgba(73,53,41,.10) 12%, rgba(73,53,41,.10) 88%, transparent);
       opacity: .38;
     }
 
     .sheet-inner { position: relative; z-index: 2; }
-
-    .entry-kicker {
-      color: #907541;
-      font-size: 10px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    .entry-title {
-      margin: 10px 0 4px;
-      color: #493529;
-      font: 38px/1.05 var(--serif);
-    }
-
-    .entry-subtitle {
-      min-height: 20px;
-      margin: 0 0 28px;
-      color: #806c4c;
-      font: italic 14px var(--serif);
-    }
-
-    .entry-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .meta-tag {
-      padding: 5px 8px;
-      border: 1px solid rgba(73,53,41,.24);
-      color: #745a35;
-      font-size: 9px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .entry-section {
-      margin: 18px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid rgba(73,53,41,.18);
-    }
-
-    .entry-section h2 {
-      margin: 0 0 7px;
-      color: #745a35;
-      font: 700 15px var(--serif);
-    }
-
-    .entry-section p {
-      margin: 0;
-      color: #493b2d;
-      font: 15px/1.72 var(--serif);
-      white-space: pre-wrap;
-    }
-
-    .entry-section p.empty {
-      color: #8a795e;
-      font-style: italic;
-    }
+    .entry-kicker { color: #907541; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .entry-title { margin: 10px 0 4px; color: #493529; font: 38px/1.05 var(--serif); }
+    .entry-subtitle { min-height: 20px; margin: 0 0 28px; color: #806c4c; font: italic 14px var(--serif); }
+    .entry-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .meta-tag { padding: 5px 8px; border: 1px solid rgba(73,53,41,.24); color: #745a35; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .entry-section { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid rgba(73,53,41,.18); }
+    .entry-section h2 { margin: 0 0 7px; color: #745a35; font: 700 15px var(--serif); }
+    .entry-section p { margin: 0; color: #493b2d; font: 15px/1.72 var(--serif); white-space: pre-wrap; }
 
     .ornament {
       width: 130px;
@@ -213,101 +145,45 @@
     }
 
     .constellation-button:hover,
-    .constellation-button:focus-visible {
-      background: #745a35;
-      color: var(--parchment);
-    }
+    .constellation-button:focus-visible { background: #745a35; color: var(--parchment); }
+    .constellation-button:focus-visible { outline: 2px solid #927740; outline-offset: 3px; }
 
-    .constellation-button:focus-visible {
-      outline: 2px solid #927740;
-      outline-offset: 3px;
-    }
-
-    .constellation-wrap {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .constellation-svg {
-      position: absolute;
-      width: 440px;
-      height: 440px;
-      opacity: .9;
-      overflow: visible;
-    }
-
+    .constellation-wrap { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+    .constellation-svg { position: absolute; width: 440px; height: 440px; opacity: .9; overflow: visible; }
     .constellation-svg.top-left { top: 8%; left: 2%; }
     .constellation-svg.top-right { top: 4%; right: 2%; transform: rotate(12deg); }
-    .constellation-svg.bottom-left { bottom: 2%; left: 1%; transform: rotate(-8deg); }
+    .constellation-svg.bottom-left { bottom: 2%; left: 1%; }
     .constellation-svg.bottom-right { right: 1%; bottom: 2%; transform: rotate(7deg); }
-
-    .decorative-line {
-      fill: none;
-      stroke: rgba(185,154,88,.32);
-      stroke-width: 1;
-    }
-
-    .decorative-star {
-      fill: #f0d384;
-      opacity: .78;
-      filter: drop-shadow(0 0 5px rgba(240,211,132,.72));
-    }
-
-    .decorative-ring {
-      fill: none;
-      stroke: rgba(185,154,88,.12);
-      stroke-width: 1;
-    }
-
+    .decorative-line { fill: none; stroke: rgba(185,154,88,.32); stroke-width: 1; }
+    .decorative-star { fill: #f0d384; opacity: .78; filter: drop-shadow(0 0 5px rgba(240,211,132,.72)); }
+    .decorative-ring { fill: none; stroke: rgba(185,154,88,.12); stroke-width: 1; }
     .fine-star { fill: #d7c58e; opacity: .38; }
 
-    .corner-compass {
-      position: absolute;
-      z-index: 4;
-      right: 36px;
-      bottom: 28px;
-      width: 82px;
-      height: 82px;
-      opacity: .64;
-    }
+    .ophiuchus-line { fill: none; stroke: rgba(228,200,129,.82); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ophiuchus-star { fill: #f0d384; filter: drop-shadow(0 0 7px rgba(240,211,132,.9)); }
+    .ophiuchus-fine-star { fill: #d7c58e; opacity: .5; }
+    .vittoria-label { fill: #f1e6c9; font: 8px var(--serif); letter-spacing: .08em; }
 
-    .compass-svg circle,
-    .compass-svg path {
-      fill: none;
-      stroke: var(--gold);
-      stroke-width: 1;
-    }
-
+    .corner-compass { position: absolute; z-index: 4; right: 36px; bottom: 28px; width: 82px; height: 82px; opacity: .64; }
+    .compass-svg circle, .compass-svg path { fill: none; stroke: var(--gold); stroke-width: 1; }
     .compass-svg text { fill: var(--gold); font: 10px Georgia, serif; }
 
-    /* Vista inmersiva de la constelación Cervus. */
     .page.constellation-mode {
       position: fixed;
       inset: 0;
       min-height: 100vh;
       padding: 0;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 48%, rgba(53,73,128,.58), transparent 55%),
-        var(--night);
+      background: radial-gradient(ellipse at 50% 48%, rgba(53,73,128,.58), transparent 55%), var(--night);
     }
 
     .constellation-mode .masthead,
     .constellation-mode .sheet,
     .constellation-mode .corner-compass { display: none; }
 
-    .constellation-mode .constellation-wrap {
-      position: fixed;
-      z-index: 10;
-      pointer-events: auto;
-      cursor: pointer;
-    }
-
+    .constellation-mode .constellation-wrap { position: fixed; z-index: 10; pointer-events: auto; cursor: pointer; }
     .constellation-mode .constellation-svg { display: none; }
-
-    .constellation-mode .constellation-svg.bottom-left {
+    .constellation-mode .constellation-svg.ophiuchus-main {
       display: block;
       position: absolute;
       inset: 50% auto auto 50%;
@@ -327,11 +203,7 @@
       .masthead { top: 17px; left: 18px; }
       .masthead h1 { font-size: 18px; }
       .masthead p { font-size: 11px; }
-      .sheet {
-        width: calc(100vw - 28px);
-        min-height: calc(100vh - 120px);
-        padding: 38px 30px 36px;
-      }
+      .sheet { width: calc(100vw - 28px); min-height: calc(100vh - 120px); padding: 38px 30px 36px; }
       .sheet::after { display: none; }
       .entry-title { font-size: 29px; }
       .entry-section p { font-size: 14px; }
@@ -348,7 +220,6 @@
     }
   </style>
 </head>
-
 <body>
   <main class="page" id="page">
     <header class="masthead">
@@ -356,72 +227,70 @@
       <p>Diario de campo · Registro de civilizaciones</p>
     </header>
 
-    <!-- Constelaciones decorativas alrededor de la hoja -->
     <div class="constellation-wrap" id="constellationView" aria-hidden="true">
-      <svg class="constellation-svg top-left" viewBox="0 0 300 300">
+      <svg class="constellation-svg top-left" viewBox="0 0 300 300" aria-hidden="true">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
-        <circle class="fine-star" cx="70" cy="62" r="2"/>
-        <circle class="fine-star" cx="220" cy="72" r="2"/>
-        <circle class="fine-star" cx="240" cy="210" r="2"/>
-        <circle class="fine-star" cx="72" cy="235" r="2"/>
+        <circle class="fine-star" cx="70" cy="62" r="2"/><circle class="fine-star" cx="220" cy="72" r="2"/>
+        <circle class="fine-star" cx="240" cy="210" r="2"/><circle class="fine-star" cx="72" cy="235" r="2"/>
         <path class="decorative-line" d="M55 155L92 118L128 138L166 98L210 125L235 170L195 205"/>
-        <circle class="decorative-star" cx="55" cy="155" r="4"/>
-        <circle class="decorative-star" cx="92" cy="118" r="3"/>
-        <circle class="decorative-star" cx="128" cy="138" r="5"/>
-        <circle class="decorative-star" cx="166" cy="98" r="3"/>
-        <circle class="decorative-star" cx="210" cy="125" r="4"/>
-        <circle class="decorative-star" cx="235" cy="170" r="3"/>
+        <circle class="decorative-star" cx="55" cy="155" r="4"/><circle class="decorative-star" cx="92" cy="118" r="3"/>
+        <circle class="decorative-star" cx="128" cy="138" r="5"/><circle class="decorative-star" cx="166" cy="98" r="3"/>
+        <circle class="decorative-star" cx="210" cy="125" r="4"/><circle class="decorative-star" cx="235" cy="170" r="3"/>
         <circle class="decorative-star" cx="195" cy="205" r="5"/>
       </svg>
 
-      <svg class="constellation-svg top-right" viewBox="0 0 300 300">
+      <svg class="constellation-svg top-right" viewBox="0 0 300 300" aria-hidden="true">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
         <path class="decorative-line" d="M78 215L118 180L112 125L168 92L215 128L205 188L246 220"/>
-        <circle class="fine-star" cx="55" cy="80" r="2"/>
-        <circle class="fine-star" cx="252" cy="92" r="2"/>
+        <circle class="fine-star" cx="55" cy="80" r="2"/><circle class="fine-star" cx="252" cy="92" r="2"/>
         <circle class="fine-star" cx="74" cy="250" r="2"/>
-        <circle class="decorative-star" cx="78" cy="215" r="4"/>
-        <circle class="decorative-star" cx="118" cy="180" r="5"/>
-        <circle class="decorative-star" cx="112" cy="125" r="3"/>
-        <circle class="decorative-star" cx="168" cy="92" r="4"/>
-        <circle class="decorative-star" cx="215" cy="128" r="3"/>
-        <circle class="decorative-star" cx="205" cy="188" r="5"/>
+        <circle class="decorative-star" cx="78" cy="215" r="4"/><circle class="decorative-star" cx="118" cy="180" r="5"/>
+        <circle class="decorative-star" cx="112" cy="125" r="3"/><circle class="decorative-star" cx="168" cy="92" r="4"/>
+        <circle class="decorative-star" cx="215" cy="128" r="3"/><circle class="decorative-star" cx="205" cy="188" r="5"/>
         <circle class="decorative-star" cx="246" cy="220" r="3"/>
       </svg>
 
-      <!-- Figura principal que se muestra en la vista inmersiva: Cervus. -->
-      <svg class="constellation-svg bottom-left" viewBox="0 0 300 300" role="img" aria-label="Constelación Cervus">
-        <circle class="decorative-ring" cx="150" cy="150" r="120"/>
-        <path class="decorative-line" d="M64 148L105 82L150 112L198 75L235 130L210 200L148 228L92 198Z"/>
-        <circle class="fine-star" cx="82" cy="245" r="2"/>
-        <circle class="fine-star" cx="238" cy="58" r="2"/>
-        <circle class="decorative-star" cx="64" cy="148" r="4"/>
-        <circle class="decorative-star" cx="105" cy="82" r="5"/>
-        <circle class="decorative-star" cx="150" cy="112" r="3"/>
-        <circle class="decorative-star" cx="198" cy="75" r="4"/>
-        <circle class="decorative-star" cx="235" cy="130" r="3"/>
-        <circle class="decorative-star" cx="210" cy="200" r="5"/>
-        <circle class="decorative-star" cx="148" cy="228" r="3"/>
-        <circle class="decorative-star" cx="92" cy="198" r="4"/>
+      <!-- Ofiuco: figura estilizada del portador de la serpiente. -->
+      <svg class="constellation-svg ophiuchus-main" viewBox="0 0 400 400" role="img" aria-label="Constelación Ofiuco; la estrella de la punta lleva el nombre Vittoria">
+        <circle class="decorative-ring" cx="200" cy="200" r="168"/>
+        <circle class="ophiuchus-fine-star" cx="58" cy="82" r="2"/><circle class="ophiuchus-fine-star" cx="328" cy="70" r="2"/>
+        <circle class="ophiuchus-fine-star" cx="348" cy="280" r="2"/><circle class="ophiuchus-fine-star" cx="72" cy="322" r="2"/>
+        <circle class="ophiuchus-fine-star" cx="280" cy="352" r="2"/>
+
+        <!-- Cuerpo del portador. -->
+        <path class="ophiuchus-line" d="M200 82L185 118L205 155L178 192L196 238L168 298L202 346"/>
+        <path class="ophiuchus-line" d="M205 155L245 130L278 158L266 198L228 220L196 238"/>
+        <path class="ophiuchus-line" d="M185 118L145 145L118 178L132 218L178 192"/>
+
+        <!-- La serpiente que Ofiuco sostiene. -->
+        <path class="ophiuchus-line" d="M132 218C88 252 112 300 158 292C210 283 242 240 222 207C204 178 236 154 278 158"/>
+        <path class="ophiuchus-line" d="M278 158C316 150 332 180 308 204C286 225 300 254 332 264"/>
+
+        <circle class="ophiuchus-star" cx="200" cy="82" r="6"/>
+        <circle class="ophiuchus-star" cx="185" cy="118" r="4"/><circle class="ophiuchus-star" cx="205" cy="155" r="5"/>
+        <circle class="ophiuchus-star" cx="178" cy="192" r="5"/><circle class="ophiuchus-star" cx="196" cy="238" r="5"/>
+        <circle class="ophiuchus-star" cx="168" cy="298" r="4"/><circle class="ophiuchus-star" cx="202" cy="346" r="6"/>
+        <circle class="ophiuchus-star" cx="245" cy="130" r="4"/><circle class="ophiuchus-star" cx="278" cy="158" r="5"/>
+        <circle class="ophiuchus-star" cx="266" cy="198" r="4"/><circle class="ophiuchus-star" cx="228" cy="220" r="4"/>
+        <circle class="ophiuchus-star" cx="145" cy="145" r="4"/><circle class="ophiuchus-star" cx="118" cy="178" r="5"/>
+        <circle class="ophiuchus-star" cx="132" cy="218" r="4"/><circle class="ophiuchus-star" cx="158" cy="292" r="4"/>
+        <circle class="ophiuchus-star" cx="222" cy="207" r="4"/><circle class="ophiuchus-star" cx="308" cy="204" r="4"/>
+        <circle class="ophiuchus-star" cx="332" cy="264" r="5"/>
+        <text class="vittoria-label" x="211" y="78">Vittoria</text>
       </svg>
 
-      <svg class="constellation-svg bottom-right" viewBox="0 0 300 300">
+      <svg class="constellation-svg bottom-right" viewBox="0 0 300 300" aria-hidden="true">
         <circle class="decorative-ring" cx="150" cy="150" r="120"/>
         <path class="decorative-line" d="M53 180L95 145L145 160L182 112L232 138L248 196L203 230"/>
-        <circle class="fine-star" cx="70" cy="72" r="2"/>
-        <circle class="fine-star" cx="225" cy="78" r="2"/>
+        <circle class="fine-star" cx="70" cy="72" r="2"/><circle class="fine-star" cx="225" cy="78" r="2"/>
         <circle class="fine-star" cx="250" cy="248" r="2"/>
-        <circle class="decorative-star" cx="53" cy="180" r="4"/>
-        <circle class="decorative-star" cx="95" cy="145" r="3"/>
-        <circle class="decorative-star" cx="145" cy="160" r="5"/>
-        <circle class="decorative-star" cx="182" cy="112" r="4"/>
-        <circle class="decorative-star" cx="232" cy="138" r="3"/>
-        <circle class="decorative-star" cx="248" cy="196" r="5"/>
+        <circle class="decorative-star" cx="53" cy="180" r="4"/><circle class="decorative-star" cx="95" cy="145" r="3"/>
+        <circle class="decorative-star" cx="145" cy="160" r="5"/><circle class="decorative-star" cx="182" cy="112" r="4"/>
+        <circle class="decorative-star" cx="232" cy="138" r="3"/><circle class="decorative-star" cx="248" cy="196" r="5"/>
         <circle class="decorative-star" cx="203" cy="230" r="3"/>
       </svg>
     </div>
 
-    <!-- Hoja del post -->
     <article class="sheet">
       <div class="sheet-inner">
         <div class="entry-kicker" id="entryKicker"></div>
@@ -431,45 +300,27 @@
 
         <section class="entry-section">
           <h2>Introducción</h2>
-          <p id="entryIntroduction">¿Alguna vez te has preguntado la historia que tienen que contarnos las estrellas? Es verdad, posiblemente la mayoría de las que vemos en nuestro precioso cielo ya esten muertas,
-          y aún así, nosotros nos encargamos de darle su propio simbolismo. Realmente siempre me he preguntado por que hay tantas estrellas que me recuerdan a animales, y me hubiese gustado comparar esta isla nevada
-          con alguna constelación de ciervo, pero no he avistado ninguna en el cielo. Pero sí que he visto una constelación que encaja en Drum, a la cual llamo Ofiuco, tiene la estrella Vittoria en su punta.</p>
+          <p id="entryIntroduction"></p>
         </section>
         <section class="entry-section">
           <h2>Mitología y simbolismo</h2>
-          <p id="entrySymbolism">La leyenda habla sobre Asclepio, un joven que aprendió el arte de la medicina con el fin de sanar a su mejor amigo, el cual padecia una enfermedad degenerativa incurable.
-          Asclepio, el cual era reacio a salvar a su amigo, se adentró en el bosque de Drum, guiado por una leyenda que hablaba sobre una medicina capaz de tratar cualquier enfermedad. 
-          Y así fue, Asclepio salvó a su amigo al encontrar esa extraña planta, sin embargo, este acto enfadó al Dios del Bosque y le mandó una serpiente para que acabara con su vida, a fin de cuentas
-          una vida debe ser pagada con otra. Cuando Asclepio falleció a manos de la serpiente, el Dios del cielo, conmovido por los actos de Asclepio, lo mandó al cielo, inmortalizando su ser en forma de
-          constelacion, aunque en consecuencia, terminó inmortalizando también a la serpiente, la cual aún en el cielo, sigue buscando a Asclepio, aunque este ahora recibe el nombre de "Ofiuco".</p>
+          <p id="entrySymbolism"></p>
         </section>
         <section class="entry-section">
           <h2>Relación con la naturaleza</h2>
-          <p id="entryNature">El significado que he decidido darle a esta constelación no es algo inventado, existe la leyenda de que en Drum se puede obtener una medicina la cual es capaz de sanar
-          cualquier enfermedad, aunque solo sea un mito. Asclepio estoy seguro de que existió, quizás no con ese nombre, pero se de corazón que alguien amó tanto a otra persona como para buscar
-          esa leyenda como si fuese lo último que hiciese en su vida. También, el simbolismo de la serpiente hace referencia a Ofiuco, que es el máximo simbolismo de la medicina moderna. Una serpiente rodeando a 
-          un bastón, el renacimiento y la curación.</p>
+          <p id="entryNature"></p>
         </section>
         <section class="entry-section">
           <h2>Investigación cultural</h2>
-          <p id="entryCulture">Esta constelación ahora mismo no brilla con la misma fuerza, si de algo me he dado cuenta es que Drum ha perdido los médicos que tanto le caracterizaban. Actualmente los civiles
-          sufren de una salud pauperrima, y es extraño, porque si algo se es que esta isla antaño era el máximo exponente de la medicina. Quizás su nuevo rey haya tenido algo que ver, el anterior también
-          esta enfermo y algo no me cuadra... Esta investigación merece una segunda revisión.</p>
+          <p id="entryCulture"></p>
         </section>
         <section class="entry-section">
           <h2>Fauna y aprendizaje animal</h2>
-          <p id="entryParallels">¿Alguna vez he dicho que me encantan los animales? He visto Lapahns, osos que hacen senderismo, pero la zona más peligrosa esta infestada de ciervos de gran tamaño, lo cual me recuerda
-          a otro mito sobre un ciervo y salta por el cielo, pero eso será otro día. Gracias a Altair he podido conocer lo que son los Minks y un poco de su cultura, aunque el es una liebre no puedo evitar imaginarme
-          como sería un mink ciervo, ¿peleará dando cabezazos como los animales salvajes? En época de apareamiento los ciervos se pelean a muerte por ver quien tiene las astas más fuertes, no es raro ver a un ciervo
-          con la cabeza de otro entre sus cuernos. Aterrador... ¿pero que clase de arqueólogo sería si no experimentase estas cuestiones en mi propia carne? Decidí medirme con estos animales, casi sin ropa, 
-          enfrentando mis para nada despreciables cabezazos con los suyos. Creo que me enfrenté al alfa, y no tengo los recuerdos claros con lo que pasó aquel día, pero digamos que gané... O al menos eso le dije
-          a Vittoria cuando me recogió de esa aventura. Si me vuelven a preguntar diré que fueron 5 ciervos gigantes.</p>
+          <p id="entryParallels"></p>
         </section>
         <section class="entry-section">
           <h2>Observaciones personales</h2>
-          <p id="entryObservations">Siento que el reino de Drum esta peligrando, no es normal que el pueblo llano haya caido tanto, actualmente hay personas muriendo a diario por enfermedad, pero no tenemos aún
-          forma de demostrarlo. Cuando volvamos tenemos que llegar al focos del problema, y descubrir por que el anterior rey también se encuentra enfermo, teniendo en cuenta los grandes avances médicos que
-          tienen en esta isla. ¿Quizás el actual rey tenga algo que ver?</p>
+          <p id="entryObservations"></p>
         </section>
 
         <div class="ornament" aria-hidden="true">✦</div>
@@ -479,12 +330,9 @@
 
     <div class="corner-compass" aria-hidden="true">
       <svg class="compass-svg" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="38"/>
-        <circle cx="50" cy="50" r="5"/>
-        <path d="M50 4L57 43L50 50L43 43Z"/>
-        <path d="M50 96L43 57L50 50L57 57Z"/>
-        <path d="M4 50L43 43L50 50L43 57Z"/>
-        <path d="M96 50L57 57L50 50L57 43Z"/>
+        <circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="5"/>
+        <path d="M50 4L57 43L50 50L43 43Z"/><path d="M50 96L43 57L50 50L57 57Z"/>
+        <path d="M4 50L43 43L50 50L43 57Z"/><path d="M96 50L57 57L50 50L57 43Z"/>
         <text x="46" y="3">N</text>
       </svg>
     </div>
@@ -493,54 +341,34 @@
   <script>
     "use strict";
 
-    /*
-      CONFIGURACIÓN DEL POST
-
-      Edita únicamente este objeto para cambiar el contenido.
-      Si quieres crear otra entrada, duplica este archivo y cambia sus datos.
-    */
     const POST_NOTES = {
-      kicker: "Entrada de campo · Constelación Cervus",
-      title: "Cervus",
-      subtitle: "Notas sobre el ciervo, la observación y Drum",
+      kicker: "Entrada de campo · Constelación Ofiuco",
+      title: "Ofiuco",
+      subtitle: "Notas sobre la medicina, la serpiente y Drum",
+      meta: ["Capítulo I", "Constelación del serpentario", "Entrada de campo"],
 
-      meta: [
-        "Capítulo I",
-        "Constelación del ciervo",
-        "Entrada pendiente"
-      ],
+      introduction: "¿Alguna vez te has preguntado qué historia tienen que contarnos las estrellas? Es verdad: quizá la mayoría de las que vemos en nuestro precioso cielo no tengan nada que decirnos. Y, aun así, nosotros nos encargamos de darles su propio simbolismo. Siempre me he preguntado por qué hay tantas estrellas que me recuerdan a animales. Me habría gustado encontrar una constelación de ciervo, pero no he avistado ninguna en el cielo. En cambio, sí he visto una que encaja con Drum: Ofiuco. Y, en una de sus puntas, he querido dejar una estrella con el nombre de Vittoria.",
 
-      introduction: "",
-      symbolism: "",
-      nature: "",
-      culture: "",
-      parallels: "",
-      observations: "",
-      conclusion: ""
+      symbolism: "La leyenda habla de Asclepio, un joven que aprendió el arte de la medicina con un propósito: sanar a su mejor amigo, que padecía una enfermedad degenerativa e incurable. Al principio, Asclepio se resistía a aceptar que quizá no podría salvarlo. Pero, aferrado a la esperanza, se adentró en el bosque de Drum, guiado por una leyenda que hablaba de una medicina capaz de curar cualquier enfermedad.\n\nY así fue: Asclepio encontró aquella extraña planta y salvó a su amigo. Sin embargo, ese acto enfureció al Dios del Bosque, que envió una serpiente para acabar con su vida: a sus ojos, una vida debía pagarse con otra. Asclepio murió a manos de la serpiente. El Dios del Cielo, conmovido por lo que había hecho, lo elevó hasta las estrellas e inmortalizó su figura como Ofiuco. Pero también quedó allí la serpiente, que todavía parece buscarlo en el firmamento.",
+
+      nature: "El significado que he decidido darle a esta constelación no me lo he inventado del todo: en Drum existe la leyenda de una medicina capaz de sanar cualquier enfermedad, aunque quizá no sea más que un mito. Estoy seguro de que Asclepio existió, tal vez no con ese nombre. Sé, de corazón, que alguien ha querido tanto a otra persona como para perseguir una leyenda hasta el final.\n\nLa serpiente también tiene su lugar en la historia de Ofiuco y en la medicina: aparece en el bastón de Asclepio y se ha convertido en un símbolo de curación y renovación.",
+
+      culture: "Esta constelación ya no brilla con la misma fuerza. Si algo he aprendido es que Drum ha perdido a muchos de los médicos que tanto la caracterizaban. Ahora la gente sufre de una salud paupérrima, y eso me resulta extraño: si algo sé de esta isla, es que antaño fue un gran exponente de la medicina. Quizá su nuevo rey tenga algo que ver. El anterior está enfermo, y hay algo que no me cuadra… Esta investigación merece una segunda revisión.",
+
+      parallels: "¿Alguna vez he dicho que me encantan los animales? He visto lapahns y osos que hacen senderismo, pero la zona más peligrosa está infestada de ciervos enormes. Ya hablaré otro día de aquel otro mito sobre un ciervo que salta por el cielo.\n\nGracias a Altair he podido conocer a los minks y aprender un poco de su cultura. Él es una liebre, pero ¿cómo sería un mink ciervo? ¿Pelearía a cabezazos, como hacen los animales salvajes? En época de apareamiento, los ciervos se enfrentan para demostrar quién tiene las astas más fuertes; a veces terminan con la cabeza de uno atrapada entre los cuernos del otro. Aterrador… Pero ¿qué clase de arqueólogo sería si no comprobase estas cosas en carne propia? Decidí medir mis cabezazos contra los de aquellos animales. Creo que me enfrenté al alfa. No recuerdo muy bien qué pasó ese día, pero digamos que gané… O eso le conté a Vittoria cuando me recogió de aquella aventura. Si me vuelven a preguntar, diré que eran cinco ciervos gigantes.",
+
+      observations: "Siento que el reino de Drum está en peligro. No es normal que la gente común haya caído tan bajo: ahora hay personas que mueren a diario por enfermedad, pero todavía no tengo forma de demostrar qué está pasando. Cuando volvamos, tenemos que llegar al foco del problema y averiguar por qué el antiguo rey también está enfermo, sobre todo teniendo en cuenta los grandes avances que tuvo esta isla. ¿Quizás el actual rey tenga algo que ver?"
     };
 
     function fillText(id, value) {
       const element = document.getElementById(id);
-      const text = value && value.trim()
-        ? value
-        : "Pendiente de investigación";
-
-      element.textContent = text;
-      element.classList.toggle("empty", !value || !value.trim());
+      element.textContent = value;
     }
 
-    document.getElementById("entryKicker").textContent =
-      POST_NOTES.kicker || "Entrada de campo";
-
-    document.getElementById("entryTitle").textContent =
-      POST_NOTES.title || "Constelación";
-
-    document.getElementById("entrySubtitle").textContent =
-      POST_NOTES.subtitle || "";
-
-    const metaContainer = document.getElementById("entryMeta");
-
-    metaContainer.innerHTML = (POST_NOTES.meta || [])
+    document.getElementById("entryKicker").textContent = POST_NOTES.kicker;
+    document.getElementById("entryTitle").textContent = POST_NOTES.title;
+    document.getElementById("entrySubtitle").textContent = POST_NOTES.subtitle;
+    document.getElementById("entryMeta").innerHTML = POST_NOTES.meta
       .map(value => `<span class="meta-tag">${value}</span>`)
       .join("");
 
@@ -550,7 +378,6 @@
     fillText("entryCulture", POST_NOTES.culture);
     fillText("entryParallels", POST_NOTES.parallels);
     fillText("entryObservations", POST_NOTES.observations);
-    fillText("entryConclusion", POST_NOTES.conclusion);
 
     const page = document.getElementById("page");
     const showConstellationButton = document.getElementById("showConstellation");
@@ -568,11 +395,8 @@
     });
 
     constellationView.addEventListener("click", closeConstellation);
-
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && page.classList.contains("constellation-mode")) {
-        closeConstellation();
-      }
+      if (event.key === "Escape" && page.classList.contains("constellation-mode")) closeConstellation();
     });
   </script>
 </body>
